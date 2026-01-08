@@ -9,11 +9,11 @@ namespace BrandonPortfolio.Data
         {
         }
 
-        public DbSet<WorkExperience> WorkExperiences { get; set; }
+        public DbSet<WorkExperiences> WorkExperiences { get; set; }
         public DbSet<Projects> Projects { get; set; }
     }
 
-    public class WorkExperience
+    public class WorkExperiences
     {
         public int Id { get; set; }
         public string Title { get; set; } = string.Empty;

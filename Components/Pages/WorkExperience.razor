@@ -1,5 +1,33 @@
 @page "/workexperience"
+@using BrandonPortfolio.Data
+@using Microsoft.EntityFrameworkCore
+@inject AppDbContext DbContext
+@rendermode InteractiveServer
 
 <PageTitle>Brandon's Work Experience</PageTitle>
 
 <h1>Work Experience</h1>
+
+@if (workExperiences == null) {
+    <p>Work Experience Empty, Check again later.</p>
+}
+else
+{
+    <div class="work-container">
+        @foreach(var experience in workExperiences) {
+            <div class="card-body">
+                <h3>@experience.Title</h3>
+                <h3>@experience.Employer</h3>
+                <p>@experience.StartDate - @experience.EndDate</p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<WorkExperiences>? workExperiences;
+    
+    protected override async Task OnInitializedAsync() {
+        workExperiences = await DbContext.WorkExperiences.OrderByDescending(w => w.Id).ToListAsync();
+    }
+}
