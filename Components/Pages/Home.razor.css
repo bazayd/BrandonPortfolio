@@ -1,0 +1,177 @@
+* {
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.user-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brandon-image {
+    width: 250px;  /* 10px is way too small!  */
+    border-radius: 50%;
+    height: 250px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Nice shadow effect */
+
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sections {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 2px solid black;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 35px;
+}
+
+
+.work-experience {
+    background-color: antiquewhite;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.projects {
+    background-color: burlywood;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.academics {
+    background-color: cadetblue;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.skills {
+    background-color: coral;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.about-me {
+    background-color: aquamarine;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.sections h3 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+button {
+    border-radius: 15px;
+    border: none;
+    margin: 5px;
+    padding: 10px 20px;
+    background-color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    transform: translateY(-2px); /* Lift effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 1024px) {
+    .sections {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .user-container {
+        gap: 1.5rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .brandon-image {
+        width: 200px;
+        height: 200px;
+    }
+
+    
+}
+
+/* for mobile screesn */
+@media (max-width: 768px) {
+    /* Stack user info vertically */
+    .user-container {
+        grid-template-columns: 1fr; /* Single column */
+        text-align: center; /* Center text */
+        padding:  1rem;
+        gap: 1rem;
+    }
+    
+    .brandon-image {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .info-container h1 {
+        font-size: 1.8rem;
+    }
+    
+    .info-container h2 {
+        font-size: 1.3rem;
+    }
+    
+    .info-container p {
+        font-size: 0.95rem;
+    }
+    
+    /* Stack sections vertically - THIS FIXES YOUR OVERFLOW */
+    .sections {
+        grid-template-columns: 1fr; /* Single column on mobile */
+        margin-top: 20px;
+    }
+    
+    .work-experience,
+    .projects,
+    .academics,
+    .skills,
+    .about-me {
+        min-height: 150px;
+        padding: 15px;
+    }
+    
+    .sections h3 {
+        font-size: 1.2rem;
+    }
+}

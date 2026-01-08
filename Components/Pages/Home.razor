@@ -1,0 +1,76 @@
+﻿@page "/"
+@inject NavigationManager navigationManager
+
+<PageTitle>Home Page</PageTitle>
+
+
+<div class="user-container">
+    <div class="image-container">
+        <img src="/brandon-image.png" class="brandon-image">
+    </div>
+    <div class="info-container">
+        <h1>Brandon Arriaga</h1>
+        <h2>Who is he?</h2>
+        <p>Born and Raised in San Jose, CA. I am an avid lover of <br>
+        Muay Thai, Reading, Analysis, and Software Engineering.
+        As a Data Analyst, I further inspect and analyze data and
+        use it to develop real-world solutions to problems of any kind.
+        <br>Currently, I work as a Data Analyst Student Assistant for SJSU's FD&O
+        Department to collect and analyze custodial and maintenance data to further
+        improve workflows.
+        </p>
+    </div>
+</div>
+
+<div class="sections">
+    <div class="work-experience">
+        <h3>Work Experience</h3>
+        <button @onclick="WorkRedirect">Read about my work!</button>
+    </div>
+    <div class="projects">
+        <h3>Projects</h3>
+        <button @onclick="ProjectRedirect">Check out my projects!</button>
+
+    </div>
+    <div class="academics">
+        <h3>Academics</h3>
+        <button @onclick="AcademicRedirect">Academia</button>
+
+    </div>
+    <div class="skills">
+        <h3>Skills & Technologies</h3> 
+        <button @onclick="SkillRedirect">See my skills</button>
+    
+    </div> 
+    <div class="about-me">
+        <h3>About Me</h3>  
+        <button @onclick="AboutRedirect">More about me!</button>
+   
+    </div> 
+</div>
+
+@code {
+    private void WorkRedirect() {
+        navigationManager.NavigateTo("/workexperience");
+    }
+
+    private void ProjectRedirect() {
+        navigationManager.NavigateTo("/projects");
+
+    }
+
+    private void AcademicRedirect() {
+        navigationManager.NavigateTo("/academics");
+
+    }
+
+    private void SkillRedirect() {
+        navigationManager.NavigateTo("/skills");
+
+    }
+
+    private void AboutRedirect() {
+        navigationManager.NavigateTo("/aboutme");
+
+    }
+}
